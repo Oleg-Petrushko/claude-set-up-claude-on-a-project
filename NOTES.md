@@ -20,3 +20,8 @@
 - **deny:** `Read(./.env)`, `git push --force`, and `git push -f`.
 
 Without the deny rule for `.env`, Claude would have access to that file. It could read the secrets and work with them, including putting them into the conversation or a commit. The force-push rules stop a history rewrite on the shared branch.
+
+## Verification
+
+- **`/permissions`** shows the allow, ask, and deny rules from `.claude/settings.json`.
+- **`/memory`** lists the instruction files loaded in a session started from the project folder. A headless check confirmed both `DevOps/CLAUDE.md` (parent folder) and the project's `CLAUDE.md` are loaded.
